@@ -80,8 +80,7 @@ public class SecurityConfiguration {
 							"/login",
 							"/register",
 							"/newuserregister",
-							"/test",
-							"/test2",
+							"/403",
 							"/css/**",
 							"/js/**",
 							"/images/**")

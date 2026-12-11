@@ -1,58 +1,25 @@
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-    pageEncoding="ISO-8859-1"%>
-<!DOCTYPE html>
-<html>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="ISO-8859-1">
-<title>403 - Forbidden</title>
-<style>
-    body {
-        font-family: 'Arial', sans-serif;
-        background-color: #f4f4f4;
-        color: #333;
-        text-align: center;
-        padding: 50px;
-    }
-
-    h1 {
-        font-size: 3em;
-        color: #e74c3c;
-    }
-
-    p {
-        font-size: 1.5em;
-        color: #555;
-    }
-
-    .container {
-        max-width: 600px;
-        margin: 0 auto;
-        padding: 20px;
-        background-color: #fff;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        border-radius: 8px;
-    }
-
-    .button {
-        display: inline-block;
-        margin-top: 20px;
-        padding: 10px 20px;
-        font-size: 1.2em;
-        background-color: #3498db;
-        color: white;
-        text-decoration: none;
-        border-radius: 5px;
-    }
-
-    .button:hover {
-        background-color: #2980b9;
-    }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>403 Access Denied — ShopSphere</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
 </head>
 <body>
-    <div class="container">
-        <h1>403 - Forbidden</h1>
-        <p>Sorry, you do not have permission to access this page.</p>
+<div class="auth-wrapper">
+    <div class="auth-card text-center">
+        <div class="kpi-icon bg-danger-subtle text-danger mx-auto mb-3" style="width:64px;height:64px;font-size:1.75rem;">
+            <i class="fa-solid fa-ban"></i>
+        </div>
+        <h1 class="display-5 fw-bold text-danger mb-2">403</h1>
+        <h4 class="fw-bold mb-2">Access Denied</h4>
+        <p class="text-muted mb-4">You do not have permission to view this page.</p>
+        <a href="/" class="btn btn-brand px-4">Return to Storefront</a>
     </div>
+</div>
 </body>
 </html>

@@ -1,104 +1,119 @@
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <!doctype html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport"
-	content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-<meta http-equiv="X-UA-Compatible" content="ie=edge">
-<link rel="stylesheet"
-	href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"
-	integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh"
-	crossorigin="anonymous">
-<link rel="stylesheet"
-	href="https://use.fontawesome.com/releases/v5.7.0/css/all.css"
-	integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ"
-	crossorigin="anonymous">
-<title>Document</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard — ShopSphere</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
 </head>
+<body>
 
-<body class="bg-dark">
-	<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-		<div class="container-fluid">
-			<a class="navbar-brand" href="#"> <img
-				src="../static/images/logo.png" width="auto" height="40"
-				class="d-inline-block align-top" alt="" />
-			</a>
-			<button class="navbar-toggler" type="button" data-toggle="collapse"
-				data-target="#navbarSupportedContent"
-				aria-controls="navbarSupportedContent" aria-expanded="false"
-				aria-label="Toggle navigation">
-				<span class="navbar-toggler-icon"></span>
-			</button>
+<nav class="navbar navbar-expand-lg navbar-dark navbar-admin sticky-top">
+    <div class="container">
+        <a class="brand-logo" href="/admin/Dashboard">
+            <span class="brand-icon"><i class="fa-solid fa-shield-halved"></i></span>
+            <span>ShopSphere Admin</span>
+        </a>
+        <div class="ms-auto d-flex align-items-center gap-3">
+            <a class="nav-link text-light" href="/admin/categories">Categories</a>
+            <a class="nav-link text-light" href="/admin/products">Products</a>
+            <a class="nav-link text-light" href="/admin/customers">Customers</a>
+            <a class="btn btn-outline-light btn-sm rounded-pill px-3" href="/admin/logout">
+                <i class="fa-solid fa-right-from-bracket me-1"></i>Logout
+            </a>
+        </div>
+    </div>
+</nav>
 
-			<div class="collapse navbar-collapse" id="navbarSupportedContent">
-				<ul class="navbar-nav mr-auto"></ul>
-				<ul class="navbar-nav">
-					<li class="nav-item active"><a class="nav-link" href="/admin/">Home
-							Page</a></li>
-					<li class="nav-item active"><a class="nav-link" href="/admin/logout">Logout</a></li>
+<main class="container py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Welcome back, ${admin}</h2>
+            <p class="text-muted mb-0">Monitor store inventory, categories, and registered customers.</p>
+        </div>
+        <a href="/admin/products/add" class="btn btn-brand px-4">
+            <i class="fa-solid fa-plus me-2"></i>Add New Product
+        </a>
+    </div>
 
-				</ul>
+    <div class="row g-4 mb-5">
+        <div class="col-sm-6 col-lg-3">
+            <div class="kpi-card d-flex align-items-center gap-3">
+                <div class="kpi-icon bg-primary-subtle text-primary">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                </div>
+                <div>
+                    <div class="text-muted small fw-semibold">Total Products</div>
+                    <div class="h3 fw-bold mb-0">${productCount}</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="kpi-card d-flex align-items-center gap-3">
+                <div class="kpi-icon bg-info-subtle text-info">
+                    <i class="fa-solid fa-tags"></i>
+                </div>
+                <div>
+                    <div class="text-muted small fw-semibold">Categories</div>
+                    <div class="h3 fw-bold mb-0">${categoryCount}</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="kpi-card d-flex align-items-center gap-3">
+                <div class="kpi-icon bg-success-subtle text-success">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <div>
+                    <div class="text-muted small fw-semibold">Customers</div>
+                    <div class="h3 fw-bold mb-0">${customerCount}</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="kpi-card d-flex align-items-center gap-3">
+                <div class="kpi-icon bg-warning-subtle text-warning">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <div>
+                    <div class="text-muted small fw-semibold">Low Stock (&le;10)</div>
+                    <div class="h3 fw-bold mb-0">${lowStockCount}</div>
+                </div>
+            </div>
+        </div>
+    </div>
 
-			</div>
-		</div>
-	</nav>
-	<div class="jumbotron text-center">
-		<h1 class="display-4">Welcome Back, Admin</h1><hr>
-		<p>Manage your data from this Admin Panel</p>
-	</div><br>
-	<div class="container-fluid" >
-		<div class="row justify-content-center">
-			<div class="col-sm-3 pt-4">
-				<div class="card border border-info" style="background-color: white;">
-					<div class="card-body text-center">
-						<h4 class="card-title">Categories</h4>
-						<p>---------------------------------------------</p>
-						<p class="card-text">Manage the categories section here.</p>
-						<a href="/admin/categories" class="card-link btn btn-primary">Manage</a>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="surface-card h-100 d-flex flex-column">
+                <div class="kpi-icon bg-info-subtle text-info mb-3"><i class="fa-solid fa-layer-group"></i></div>
+                <h4 class="fw-bold">Categories</h4>
+                <p class="text-muted flex-grow-1">Create, rename, or remove product categories to organize your storefront.</p>
+                <a href="/admin/categories" class="btn btn-outline-primary w-100 fw-semibold">Manage Categories</a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="surface-card h-100 d-flex flex-column">
+                <div class="kpi-icon bg-primary-subtle text-primary mb-3"><i class="fa-solid fa-box-open"></i></div>
+                <h4 class="fw-bold">Products</h4>
+                <p class="text-muted flex-grow-1">Add new products, update pricing and stock levels, or remove items.</p>
+                <a href="/admin/products" class="btn btn-outline-primary w-100 fw-semibold">Manage Products</a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="surface-card h-100 d-flex flex-column">
+                <div class="kpi-icon bg-success-subtle text-success mb-3"><i class="fa-solid fa-address-book"></i></div>
+                <h4 class="fw-bold">Customers</h4>
+                <p class="text-muted flex-grow-1">View registered customer accounts, roles, and delivery addresses.</p>
+                <a href="/admin/customers" class="btn btn-outline-primary w-100 fw-semibold">View Customers</a>
+            </div>
+        </div>
+    </div>
+</main>
 
-					</div>
-				</div>
-			</div>
-			<div class="col-sm-3 pt-4">
-				<div class="card" style="background-color: white;">
-					<div class="card-body text-center">
-						<h4 class="card-title">Products</h4>
-						<p>---------------------------------------------</p>
-						<p class="card-text">Manage all the products here.</p>
-						<a href="/admin/products" class="card-link btn btn-primary">Manage</a>
-
-					</div>
-				</div>
-			</div>
-			<div class="col-sm-3 pt-4">
-				<div class="card" style="background-color: white;">
-					<div class="card-body text-center">
-						<h4 class="card-title">Customers</h4>
-						<p>---------------------------------------------</p>
-						<p class="card-text">Manage all the customer here.</p>
-						<a href="/admin/customers" class="card-link btn btn-primary">Manage</a>
-
-					</div>
-				</div>
-			</div>
-			
-			
-			
-		</div>
-	</div>
-
-
-
-	<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"
-		integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n"
-		crossorigin="anonymous"></script>
-	<script
-		src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"
-		integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo"
-		crossorigin="anonymous"></script>
-	<script
-		src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"
-		integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6"
-		crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

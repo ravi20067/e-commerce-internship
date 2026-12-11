@@ -3,7 +3,6 @@ package com.jtspringproject.JtSpringProject.dao;
 import java.util.List;
 
 import com.jtspringproject.JtSpringProject.models.Cart;
-import com.jtspringproject.JtSpringProject.models.Category;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -26,17 +25,19 @@ public class cartDao {
 
     @Transactional
     public List<Cart> getCarts() {
-        return this.sessionFactory.getCurrentSession().createQuery("from CART").list();
+        return this.sessionFactory.getCurrentSession()
+                .createQuery("from CART", Cart.class)
+                .getResultList();
     }
 
-//    @Transactional
-//    public List<Cart> getCartsByCustomerID(Integer customer_id) {
-//        String hql = "from CART where CART.customer_id = :customer_id";
-//        return this.sessionFactory.getCurrentSession()
-//                .createQuery(hql, Cart.class)
-//                .setParameter("customer_id", customer_id)
-//                .list();
-//    }
+    @Transactional
+    public Cart getCartByCustomerId(int customerId) {
+        List<Cart> carts = this.sessionFactory.getCurrentSession()
+                .createQuery("from CART c where c.customer.id = :customerId", Cart.class)
+                .setParameter("customerId", customerId)
+                .getResultList();
+        return carts.isEmpty() ? null : carts.get(0);
+    }
 
     @Transactional
     public void updateCart(Cart cart) {

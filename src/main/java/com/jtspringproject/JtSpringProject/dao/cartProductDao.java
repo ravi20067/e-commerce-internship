@@ -1,8 +1,6 @@
 package com.jtspringproject.JtSpringProject.dao;
 
-import com.jtspringproject.JtSpringProject.models.Cart;
 import com.jtspringproject.JtSpringProject.models.CartProduct;
-import com.jtspringproject.JtSpringProject.models.Product;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -27,22 +25,32 @@ public class cartProductDao {
 
     @Transactional
     public List<CartProduct> getCartProducts() {
-        return this.sessionFactory.getCurrentSession().createQuery("from CART_PRODUCT ").list();
+        return this.sessionFactory.getCurrentSession()
+                .createQuery("from CART_PRODUCT", CartProduct.class)
+                .getResultList();
     }
 
     @Transactional
-    public List<Product> getProductByCartID(Integer cart_id) {
-        String sql = "SELECT product_id FROM cart_product WHERE cart_id = :cart_id";
-        List<Integer> productIds = this.sessionFactory.getCurrentSession()
-                .createNativeQuery(sql)
-                .setParameter("cart_id", cart_id)
-                .list();
-
-        sql = "SELECT * FROM product WHERE id IN (:product_ids)";
+    public List<CartProduct> getCartProductsByCartId(int cartId) {
         return this.sessionFactory.getCurrentSession()
-                .createNativeQuery(sql, Product.class)
-                .setParameterList("product_ids", productIds)
-                .list();
+                .createQuery("from CART_PRODUCT cp where cp.cart.id = :cartId", CartProduct.class)
+                .setParameter("cartId", cartId)
+                .getResultList();
+    }
+
+    @Transactional
+    public CartProduct getCartProductById(int id) {
+        return this.sessionFactory.getCurrentSession().get(CartProduct.class, id);
+    }
+
+    @Transactional
+    public CartProduct getCartProductByCartAndProduct(int cartId, int productId) {
+        List<CartProduct> items = this.sessionFactory.getCurrentSession()
+                .createQuery("from CART_PRODUCT cp where cp.cart.id = :cartId and cp.product.id = :productId", CartProduct.class)
+                .setParameter("cartId", cartId)
+                .setParameter("productId", productId)
+                .getResultList();
+        return items.isEmpty() ? null : items.get(0);
     }
 
     @Transactional
@@ -53,5 +61,13 @@ public class cartProductDao {
     @Transactional
     public void deleteCartProduct(CartProduct cartProduct) {
         this.sessionFactory.getCurrentSession().delete(cartProduct);
+    }
+
+    @Transactional
+    public void deleteAllByCartId(int cartId) {
+        this.sessionFactory.getCurrentSession()
+                .createQuery("delete from CART_PRODUCT cp where cp.cart.id = :cartId")
+                .setParameter("cartId", cartId)
+                .executeUpdate();
     }
 }

@@ -21,8 +21,8 @@ public class Product {
 	
 	private String image;
 	
-	@OneToOne(cascade = CascadeType.ALL)
-	@JoinColumn(name = "category_id",referencedColumnName = "category_id")
+	@ManyToOne
+	@JoinColumn(name = "category_id", referencedColumnName = "category_id")
 	private Category category;
 	
 	private int quantity;

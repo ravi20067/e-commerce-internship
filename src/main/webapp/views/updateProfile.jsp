@@ -1,55 +1,79 @@
-3<!doctype html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<!doctype html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"
-          integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css"
-          integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ" crossorigin="anonymous">
-    <title>Document</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile — ShopSphere</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
 </head>
 <body>
 
-<br>
-<div class="container">
-    <div class="col-sm-6">
-        <h3 style="margin-top: 10px">User Profile</h3>
-        <br>
-        <form action="updateuser" method="post">
-            <div class="form-group">
-                <label for="firstName">User Name</label>
-                <input type="hidden" name="userid" value="${userid }">
-                <input type="text" name="username" id="firstName" required placeholder="Your Username*" value="${username }" required class="form-control form-control-lg">
-            </div>
-            <div class="form-group">
-                <label for="email">Email address</label>
-                <input type="email" class="form-control form-control-lg" required minlength="6" placeholder="Email*" value="${email }" required name="email" id="email"
-                       aria-describedby="emailHelp">
-                <small id="emailHelp" class="form-text text-muted">We'll never share your email with
-                    anyone else.</small>
-            </div>
-            <div class="form-group">
-                <label for="password">Password</label>
-                <input type="password" class="form-control form-control-lg" required placeholder="Password*" value="${password }" required name="password"
-                       id="password">
-            </div>
-            <div class="form-group">
-                <label for="Address">Address</label>
-                <textarea class="form-control form-control-lg" rows="3" placeholder="Enter Your Address" name="address">${address }</textarea>
-            </div>
-
-            <input type="submit" value="Update Profile" class="btn btn-primary btn-block"><br>
-            
-        </form>
+<nav class="navbar navbar-expand-lg navbar-shopsphere sticky-top">
+    <div class="container">
+        <a class="brand-logo" href="/">
+            <span class="brand-icon"><i class="fa-solid fa-bag-shopping"></i></span>
+            <span>ShopSphere</span>
+        </a>
+        <div class="ms-auto d-flex align-items-center gap-3">
+            <a class="nav-link fw-semibold" href="/">Storefront</a>
+            <a class="nav-link fw-semibold" href="/cart">Cart</a>
+            <a class="nav-link text-danger fw-semibold" href="/logout">Logout</a>
+        </div>
     </div>
-</div>
+</nav>
 
+<main class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+            <div class="surface-card p-4">
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <div class="kpi-icon bg-primary-subtle text-primary">
+                        <i class="fa-solid fa-user-gear"></i>
+                    </div>
+                    <div>
+                        <h3 class="fw-bold mb-0">Account Profile</h3>
+                        <p class="text-muted small mb-0">Keep your contact and delivery details up to date</p>
+                    </div>
+                </div>
 
-<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
+                <c:if test="${not empty successMsg}">
+                    <div class="alert alert-success rounded-3">
+                        <i class="fa-solid fa-circle-check me-2"></i>${successMsg}
+                    </div>
+                </c:if>
+
+                <form action="updateuser" method="post">
+                    <input type="hidden" name="userid" value="${userid}">
+                    <div class="mb-3">
+                        <label for="username" class="form-label fw-semibold">Username</label>
+                        <input type="text" class="form-control" id="username" name="username" required value="${username}">
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label fw-semibold">Email Address</label>
+                        <input type="email" class="form-control" id="email" name="email" required value="${email}">
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label fw-semibold">New Password <span class="text-muted fw-normal">(leave blank to keep current)</span></label>
+                        <input type="password" class="form-control" id="password" name="password" placeholder="Enter new password">
+                    </div>
+                    <div class="mb-4">
+                        <label for="address" class="form-label fw-semibold">Delivery Address</label>
+                        <textarea class="form-control" id="address" name="address" rows="3">${address}</textarea>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-brand px-4">Save Changes</button>
+                        <a href="/" class="btn btn-outline-secondary px-4">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

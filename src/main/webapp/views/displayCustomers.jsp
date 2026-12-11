@@ -1,97 +1,70 @@
-<%@page import="java.sql.*"%>
-<%@page import="java.util.*"%>
-<%@page import="java.text.*"%>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-
 <!doctype html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport"
-	content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-<meta http-equiv="X-UA-Compatible" content="ie=edge">
-<link rel="stylesheet"
-	href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"
-	integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh"
-	crossorigin="anonymous">
-
-<title>Document</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customers — ShopSphere Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
 </head>
-<body class="bg-light">
-	<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-		<div class="container-fluid">
-			<a class="navbar-brand" href="#"> <img
-				th:src="@{/images/logo.png}" src="../static/images/logo.png"
-				width="auto" height="40" class="d-inline-block align-top" alt="" />
-			</a>
-			<button class="navbar-toggler" type="button" data-toggle="collapse"
-				data-target="#navbarSupportedContent"
-				aria-controls="navbarSupportedContent" aria-expanded="false"
-				aria-label="Toggle navigation">
-				<span class="navbar-toggler-icon"></span>
-			</button>
+<body>
 
-			<div class="collapse navbar-collapse" id="navbarSupportedContent">
-				<ul class="navbar-nav mr-auto"></ul>
-				<ul class="navbar-nav">
-					<li class="nav-item active"><a class="nav-link" href="Dashboard">Home
-							Page</a></li>
-					<li class="nav-item active"><a class="nav-link" href="logout">Logout</a>
-					</li>
+<nav class="navbar navbar-expand-lg navbar-dark navbar-admin sticky-top">
+    <div class="container">
+        <a class="brand-logo" href="/admin/Dashboard">
+            <span class="brand-icon"><i class="fa-solid fa-shield-halved"></i></span>
+            <span>ShopSphere Admin</span>
+        </a>
+        <div class="ms-auto d-flex align-items-center gap-3">
+            <a class="nav-link text-light" href="/admin/Dashboard">Dashboard</a>
+            <a class="nav-link text-light" href="/admin/categories">Categories</a>
+            <a class="nav-link text-light" href="/admin/products">Products</a>
+            <a class="btn btn-outline-light btn-sm rounded-pill px-3" href="/admin/logout">Logout</a>
+        </div>
+    </div>
+</nav>
 
-				</ul>
+<main class="container py-4">
+    <div class="mb-4">
+        <h2 class="fw-bold mb-1">Registered Users</h2>
+        <p class="text-muted mb-0">Directory of all customer and administrator accounts</p>
+    </div>
 
-			</div>
-		</div>
-	</nav><br>
-	<div class="container-fluid">
+    <div class="surface-card">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Address</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <c:forEach var="customer" items="${customers}">
+                        <tr>
+                            <td class="text-muted fw-semibold">#${customer.id}</td>
+                            <td class="fw-bold">${customer.username}</td>
+                            <td>${customer.email}</td>
+                            <td>
+                                <span class="badge ${customer.role == 'ROLE_ADMIN' ? 'bg-dark text-white' : 'bg-info-subtle text-info'} rounded-pill">
+                                    ${customer.role}
+                                </span>
+                            </td>
+                            <td class="text-muted">${customer.address}</td>
+                        </tr>
+                    </c:forEach>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
 
-		
-		<table class="table">
-
-			<tr>
-				
-				<th scope="col">Customer Name</th>
-				<th scope="col">Email</th>
-				<th scope="col">Address</th>
-				<th scope="col">Delete</th>
-			</tr>
-			<tbody>
-				<c:forEach var="customer" items="${customers }">
-				<tr>
-					<td>
-						${customer.username}
-					</td>
-					<td>
-					    ${customer.email}
-						
-					</td>
-					<td>
-					    ${customer.address}
-						
-				    </td>
-					</tr>
-                </c:forEach>
-
-
-				
-			</tbody>
-		</table>
-		
-	</div>
-
-
-
-	<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"
-		integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n"
-		crossorigin="anonymous"></script>
-	<script
-		src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"
-		integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo"
-		crossorigin="anonymous"></script>
-	<script
-		src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"
-		integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6"
-		crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

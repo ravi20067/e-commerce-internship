@@ -1,130 +1,102 @@
-<%@page import="java.sql.*"%>
-<%@page import="java.util.*"%>
-<%@page import="java.text.*"%>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-
 <!doctype html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport"
-	content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-<meta http-equiv="X-UA-Compatible" content="ie=edge">
-<link rel="stylesheet"
-	href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"
-	integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh"
-	crossorigin="anonymous">
-
-<title>Document</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Catalog — ShopSphere</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
 </head>
-<body class="bg-light">
-	<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-		<div class="container-fluid">
-			<a class="navbar-brand" href="#"> <img
-				th:src="@{/images/logo.png}" src="../static/images/logo.png"
-				width="auto" height="40" class="d-inline-block align-top" alt="" />
-			</a>
-			<button class="navbar-toggler" type="button" data-toggle="collapse"
-				data-target="#navbarSupportedContent"
-				aria-controls="navbarSupportedContent" aria-expanded="false"
-				aria-label="Toggle navigation">
-				<span class="navbar-toggler-icon"></span>
-			</button>
+<body>
 
-			<div class="collapse navbar-collapse" id="navbarSupportedContent">
-				<ul class="navbar-nav mr-auto"></ul>
-				<ul class="navbar-nav">
-					<li class="nav-item active"><a class="nav-link" href="/adminhome">Home
-							Page</a></li>
-					<li class="nav-item active"><a class="nav-link" href="/logout">Logout</a>
-					</li>
+<nav class="navbar navbar-expand-lg navbar-shopsphere sticky-top">
+    <div class="container">
+        <a class="brand-logo" href="/">
+            <span class="brand-icon"><i class="fa-solid fa-bag-shopping"></i></span>
+            <span>ShopSphere</span>
+        </a>
+        <div class="ms-auto d-flex align-items-center gap-3">
+            <a class="nav-link fw-semibold" href="/">Storefront</a>
+            <a class="btn btn-outline-primary rounded-pill px-3" href="/cart">
+                <i class="fa-solid fa-cart-shopping me-1"></i> Cart
+                <c:if test="${cartCount > 0}">
+                    <span class="badge bg-danger rounded-pill ms-1">${cartCount}</span>
+                </c:if>
+            </a>
+            <a class="nav-link text-danger fw-semibold" href="/logout">Logout</a>
+        </div>
+    </div>
+</nav>
 
-				</ul>
+<main class="container py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+        <div>
+            <h2 class="fw-bold mb-1">Full Product Catalog</h2>
+            <p class="text-muted mb-0">Browse all available items and add them directly to your cart.</p>
+        </div>
+        <form class="d-flex" action="/user/products" method="get">
+            <div class="input-group">
+                <input type="text" class="form-control" name="search" value="${searchQuery}" placeholder="Search products...">
+                <button class="btn btn-brand" type="submit"><i class="fa-solid fa-search"></i></button>
+            </div>
+        </form>
+    </div>
 
-			</div>
-		</div>
-	</nav>
-	<div class="container-fluid">
+    <div class="surface-card">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Category</th>
+                        <th>Weight</th>
+                        <th>Stock</th>
+                        <th>Price</th>
+                        <th class="text-end">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <c:forEach var="product" items="${products}">
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center gap-3">
+                                    <img src="${product.image}" alt="${product.name}"
+                                         style="width:52px;height:52px;object-fit:contain;background:#f1f5f9;border-radius:10px;padding:4px;"
+                                         onerror="this.src='https://via.placeholder.com/52?text=Img'">
+                                    <div>
+                                        <div class="fw-bold">${product.name}</div>
+                                        <small class="text-muted">${product.description}</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="badge bg-primary-subtle text-primary rounded-pill">${product.category != null ? product.category.name : 'General'}</span></td>
+                            <td>${product.weight}g</td>
+                            <td>
+                                <span class="badge ${product.quantity > 0 ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger'} rounded-pill">
+                                    ${product.quantity} available
+                                </span>
+                            </td>
+                            <td class="fw-bold">$${product.price}</td>
+                            <td class="text-end">
+                                <form action="/cart/add" method="post" class="d-inline">
+                                    <input type="hidden" name="productId" value="${product.id}">
+                                    <input type="hidden" name="redirect" value="/user/products">
+                                    <button type="submit" class="btn btn-brand btn-sm px-3" ${product.quantity <= 0 ? 'disabled' : ''}>
+                                        <i class="fa-solid fa-cart-plus me-1"></i>Add to Cart
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    </c:forEach>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
 
-
-		<table class="table">
-
-			<tr>
-				<th scope="col">Serial No.</th>
-				<th scope="col">Product Name</th>
-				<th scope="col">Category</th>
-				<th scope="col">Preview</th>
-				<th scope="col">Quantity</th>
-				<th scope="col">Price</th>
-				<th scope="col">Weight</th>
-				<th scope="col">Descrption</th>
-				<th scope="col">Buy</th>
-
-			</tr>
-			<tbody>
-			<c:forEach var="product" items="${products}">
-				<tr>
-
-
-
-
-					<td>
-                    						${product.id}
-                    					</td>
-                    					<td>
-                    						${product.name }
-                    					</td>
-                    					<td>
-                    						${product.category.name}
-
-                    					</td>
-
-                    					<td><img src="${product.image}"
-                    						height="100px" width="100px"></td>
-                    					<td>
-                    						${product.quantity }
-                    					</td>
-                    					<td>S
-                    						${product.price }
-                    					</td>
-                    					<td>
-                    						${product.weight }
-                    					</td>
-                    					<td>
-                    						${product.description }
-                    					</td>
-
-
-					<td>
-
-
-				    <form action="products/addtocart" method="get">
-							<input type="hidden" name="id" value="${product.id}">
-							<input type="submit" value="Add To Cart" class="btn btn-warning">
-					</form>
-					</td>
-
-
-				</tr>
-           </c:forEach>
-
-			</tbody>
-		</table>
-
-	</div>
-
-
-
-	<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"
-		integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n"
-		crossorigin="anonymous"></script>
-	<script
-		src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"
-		integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo"
-		crossorigin="anonymous"></script>
-	<script
-		src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"
-		integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6"
-		crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

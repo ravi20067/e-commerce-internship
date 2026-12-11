@@ -1,55 +1,56 @@
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!doctype html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"
-          integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css"
-          integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ" crossorigin="anonymous">
-    <title>Document</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account — ShopSphere</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
 </head>
 <body>
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="text-center mb-4">
+            <div class="brand-icon mx-auto mb-3" style="width:48px;height:48px;font-size:1.25rem;">
+                <i class="fa-solid fa-user-plus"></i>
+            </div>
+            <h2 class="fw-bold mb-1">Create Account</h2>
+            <p class="text-muted small mb-0">Join ShopSphere for fresh essentials</p>
+        </div>
 
-<br>
-<div class="container">
-    <div class="col-sm-6">
-        <h3 style="margin-top: 10px">Sign Up Now</h3>
-        <p>Please fill out this to register</p>
-        <form action="newuserregister" method="post">
-            <div class="form-group">
-                <label for="firstName">User Name</label>
-                <input type="text" name="username" id="firstName" required placeholder="Your Username*" required class="form-control form-control-lg">
+        <c:if test="${not empty msg}">
+            <div class="alert alert-danger py-2 small rounded-3">
+                <i class="fa-solid fa-circle-exclamation me-1"></i> ${msg}
             </div>
-            <div class="form-group">
-                <label for="email">Email address</label>
-                <input type="email" class="form-control form-control-lg" required minlength="6" placeholder="Email*" required name="email" id="email"
-                       aria-describedby="emailHelp">
-                <small id="emailHelp" class="form-text text-muted">We'll never share your email with
-                    anyone else.</small>
+        </c:if>
+
+        <form action="/newuserregister" method="post">
+            <div class="mb-3">
+                <label for="username" class="form-label fw-semibold small">Username</label>
+                <input type="text" name="username" id="username" class="form-control" placeholder="Choose a username" required>
             </div>
-            <div class="form-group">
-                <label for="password">Password</label>
-                <input type="password" class="form-control form-control-lg" required placeholder="Password*" required name="password"
-                       id="password">
+            <div class="mb-3">
+                <label for="email" class="form-label fw-semibold small">Email Address</label>
+                <input type="email" name="email" id="email" class="form-control" placeholder="you@example.com" required>
             </div>
-            <div class="form-group">
-                <label for="Address">Address</label>
-                <textarea class="form-control form-control-lg" rows="3" placeholder="Enter Your Address" name="address"></textarea>
+            <div class="mb-3">
+                <label for="password" class="form-label fw-semibold small">Password</label>
+                <input type="password" name="password" id="password" class="form-control" placeholder="Create a strong password" required>
             </div>
-<span style="margin-top: 10px">Already have an account <a class="linkControl" href="/">Login here</a></span> <br><br>
-            <input type="submit" value="Register" class="btn btn-primary btn-block"><br>
-            <br><h3 style="color:red;">${msg}</h3>
-            <br>
+            <div class="mb-4">
+                <label for="address" class="form-label fw-semibold small">Delivery Address</label>
+                <textarea name="address" id="address" rows="2" class="form-control" placeholder="Street, City, Postal Code" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-brand w-100 py-2 mb-3">Create Account</button>
         </form>
+
+        <div class="text-center small text-muted">
+            Already have an account? <a href="/login" class="fw-semibold text-decoration-none">Sign in</a>
+        </div>
     </div>
 </div>
-
-
-<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
 </body>
 </html>

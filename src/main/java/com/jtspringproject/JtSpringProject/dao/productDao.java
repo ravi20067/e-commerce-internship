@@ -8,49 +8,65 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.jtspringproject.JtSpringProject.models.Category;
 import com.jtspringproject.JtSpringProject.models.Product;
 
 @Repository
 public class productDao {
 	@Autowired
-    private SessionFactory sessionFactory;
-	
+	private SessionFactory sessionFactory;
+
 	public void setSessionFactory(SessionFactory sf) {
-        this.sessionFactory = sf;
-    }
-	
-	@Transactional
-	public List<Product> getProducts(){
-		return this.sessionFactory.getCurrentSession().createQuery("from PRODUCT").list();
+		this.sessionFactory = sf;
 	}
-	
+
+	@Transactional
+	public List<Product> getProducts() {
+		return this.sessionFactory.getCurrentSession()
+				.createQuery("from PRODUCT", Product.class)
+				.getResultList();
+	}
+
+	@Transactional
+	public List<Product> getProductsByCategory(int categoryId) {
+		return this.sessionFactory.getCurrentSession()
+				.createQuery("from PRODUCT p where p.category.id = :categoryId", Product.class)
+				.setParameter("categoryId", categoryId)
+				.getResultList();
+	}
+
+	@Transactional
+	public List<Product> searchProducts(String keyword) {
+		return this.sessionFactory.getCurrentSession()
+				.createQuery("from PRODUCT p where lower(p.name) like :kw or lower(p.description) like :kw", Product.class)
+				.setParameter("kw", "%" + keyword.toLowerCase() + "%")
+				.getResultList();
+	}
+
 	@Transactional
 	public Product addProduct(Product product) {
 		this.sessionFactory.getCurrentSession().save(product);
 		return product;
 	}
-	
+
 	@Transactional
 	public Product getProduct(int id) {
 		return this.sessionFactory.getCurrentSession().get(Product.class, id);
 	}
 
-	public Product updateProduct(Product product){
-		this.sessionFactory.getCurrentSession().update(String.valueOf(Product.class),product);
+	@Transactional
+	public Product updateProduct(Product product) {
+		this.sessionFactory.getCurrentSession().update(product);
 		return product;
 	}
+
 	@Transactional
 	public Boolean deletProduct(int id) {
-
 		Session session = this.sessionFactory.getCurrentSession();
-		Object persistanceInstance = session.load(Product.class, id);
-
-		if (persistanceInstance != null) {
-			session.delete(persistanceInstance);
+		Product persistenceInstance = session.get(Product.class, id);
+		if (persistenceInstance != null) {
+			session.delete(persistenceInstance);
 			return true;
 		}
 		return false;
 	}
-
 }

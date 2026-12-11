@@ -82,6 +82,17 @@ public class userDao {
     }
 
     @Transactional
+    public User getUserById(int id) {
+        return this.sessionFactory.getCurrentSession().get(User.class, id);
+    }
+
+    @Transactional
+    public User updateUser(User user) {
+        this.sessionFactory.getCurrentSession().update(user);
+        return user;
+    }
+
+    @Transactional
     public User getUserByUsername(String username) {
 
         Query<User> query = sessionFactory.getCurrentSession()

@@ -44,4 +44,22 @@ public class userService {
 	public User getUserByUsername(String username) {
 		return userDao.getUserByUsername(username);
 	}
+
+	public User getUserById(int id) {
+		return userDao.getUserById(id);
+	}
+
+	public User updateUserProfile(int id, String username, String email, String rawPassword, String address) {
+		User existing = userDao.getUserById(id);
+		if (existing == null) {
+			return null;
+		}
+		existing.setUsername(username);
+		existing.setEmail(email);
+		existing.setAddress(address);
+		if (rawPassword != null && !rawPassword.trim().isEmpty()) {
+			existing.setPassword(passwordEncoder.encode(rawPassword));
+		}
+		return userDao.updateUser(existing);
+	}
 }
